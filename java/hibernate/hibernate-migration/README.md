@@ -1,6 +1,6 @@
 # Hibernate Migration: PostgreSQL to MongoDB
 
-Companion code for the article **"Just Two Files? Migrating a Hibernate ORM Application from PostgreSQL to MongoDB"**.
+Companion code for the article **"How to Migrate a Simple Hibernate Application from PostgreSQL to MongoDB with Just Two Files"**.
 
 ## Purpose
 
