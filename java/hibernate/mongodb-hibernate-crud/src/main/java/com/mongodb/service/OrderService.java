@@ -99,7 +99,6 @@ public class OrderService {
 	}
 
 	public List<OrderItems> listOrderItems() {
-		System.out.println("testtt");
 		try (Session session = HibernateUtil.getSessionFactory().openSession()) {
 			return session.createQuery("""
 					select o, i
