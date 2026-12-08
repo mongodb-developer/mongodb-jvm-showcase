@@ -9,6 +9,7 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 import org.bson.types.ObjectId;
+import org.hibernate.Hibernate;
 import org.hibernate.annotations.Struct;
 
 import java.util.ArrayList;
@@ -59,7 +60,7 @@ public class Order {
 	@Override
 	public String toString() {
 		return "Order{id=%s, customer='%s', number='%s', items='%s' paid='%s' address='%s'}"
-				.formatted(id, customer, number, items, paid, address);
+				.formatted(id, customer, number, Hibernate.isInitialized(items) ? items : "<not loaded>", paid, address);
 	}
 
 	public boolean getPaid() {

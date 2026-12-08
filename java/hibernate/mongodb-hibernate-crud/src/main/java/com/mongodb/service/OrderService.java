@@ -3,6 +3,7 @@ package com.mongodb.service;
 
 import com.mongodb.config.HibernateUtil;
 import com.mongodb.domain.Order;
+import com.mongodb.domain.OrderItem;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
@@ -45,13 +46,13 @@ public class OrderService {
 		try (Session session = HibernateUtil.getSessionFactory().openSession()) {
 
 			return session.createQuery("""
-				select o.customer, o.number, item.product, item.quantity
-				from Order o
-				join o.items item
-				where o.number = :orderNumber
-				order by item.price asc
-				""", OrderReturned.class)
-			.setParameter("orderNumber", orderNumber)
+        select o, item
+        from Order o
+        join o.items item
+        where o.number = :orderNumber
+        order by item.price asc
+        """, OrderReturned.class)
+					.setParameter("orderNumber", orderNumber)
 					.getResultList();
 		}
 	}
@@ -96,6 +97,19 @@ public class OrderService {
 			""", Order.class).getResultList();
 		}
 	}
+
+	public List<OrderItems> listOrderItems() {
+		System.out.println("testtt");
+		try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+			return session.createQuery("""
+					select o, i
+					from Order o
+					join o.items i
+					""", OrderItems.class).getResultList();
+		}
+	}
+
+	public record OrderItems(Order order, OrderItem item) {}
 
 	public record OrderReturned(String customer, String number, String product, Integer quantity) {}
 
