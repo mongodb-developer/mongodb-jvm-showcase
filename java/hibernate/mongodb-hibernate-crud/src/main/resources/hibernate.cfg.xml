@@ -7,7 +7,7 @@
     <session-factory>
 
         <property name="jakarta.persistence.jdbc.url">
-            <REPLACE_WITH_YOUR_CONNECTION_STRING>/mydb?appName=devrel-mongodb-hibernate
+            mongodb://localhost:27017/mydb?appName=devrel-mongodb-hibernate
         </property>
 
         <property name="com.mongodb.hibernate.semantics.nulls">MQL</property>

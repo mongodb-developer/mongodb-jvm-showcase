@@ -54,6 +54,7 @@ public class MyApplication {
 		System.out.println("3 - List Order by number");
 		System.out.println("4 - Update Order");
 		System.out.println("5 - Delete Order");
+		System.out.println("6 - List orders joined with items");
 
 		System.out.println("0 - Exit");
 
@@ -145,6 +146,8 @@ public class MyApplication {
 				} else
 					System.out.println("Order not found!");
 			}
+
+			case 6 -> orderService.listOrderItems().forEach(System.out::println);
 
 			case 0 -> System.out.println("Bye!");
 		}
